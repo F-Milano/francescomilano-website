@@ -1,0 +1,42 @@
+name: Sync GermanGPT
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/germangpt.yml]
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+permissions:
+  contents: write
+  pages: write
+concurrency: germangpt-sync
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: germangpt
+      - name: Copy public player files and request Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          src="$RUNNER_TEMP/player"
+          git clone --quiet --depth 1 --branch main https://github.com/F-Milano/Germangpt.git "$src"
+          for file in index.html styles.css js/app.js js/session.js js/progress.js data/sentences.json; do
+            git -C "$src" show "HEAD:$file" > "$RUNNER_TEMP/asset"
+            test -s "$RUNNER_TEMP/asset"
+            install -Dm644 "$RUNNER_TEMP/asset" "germangpt/$file"
+          done
+          jq -e 'type == "array" and length > 0' germangpt/data/sentences.json >/dev/null
+          git add -- germangpt
+          if git diff --cached --quiet; then
+            if [[ "$GITHUB_EVENT_NAME" != workflow_dispatch ]]; then exit 0; fi
+          else
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Publish GermanGPT $(git -C "$src" rev-parse --short HEAD)"
+            git push origin HEAD:main
+          fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
