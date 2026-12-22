@@ -1,11 +1,6 @@
 name: Sync GermanGPT
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: [.github/workflows/germangpt.yml]
-  schedule:
-    - cron: '7,22,37,52 * * * *'
 permissions:
   contents: write
   pages: write
