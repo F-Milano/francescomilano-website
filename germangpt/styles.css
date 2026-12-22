@@ -1,0 +1,41 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:white;color:black;font:16px/1.4 "Helvetica Neue",Arial,sans-serif;accent-color:black}
+main{width:min(100%,580px);margin:auto;padding:0 clamp(16px,5vw,32px) 28px}
+header,strong,nav,.tabs,.filter-head,#wave{display:flex;align-items:center}
+header,.filter-head{justify-content:space-between}
+header{height:72px;margin-bottom:22px;border-bottom:1px solid}
+strong{gap:9px;font-size:21px;letter-spacing:-1.1px}
+button,select{cursor:pointer;font:inherit;color:black;background:white;border:1px solid black;border-radius:12px;min-height:46px;padding:10px}
+button{border-radius:99px;font-size:15px;font-weight:700}
+button:hover,button[aria-pressed=true],.primary,#toggle{background:black;color:white}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.45;cursor:default}
+#settings,#exit{min-height:38px;padding:8px 16px;font-size:14px}
+small,#position,output,#count{font: bold 12px/1.5 ui-monospace,Consolas,monospace;letter-spacing:1px}
+h1{font-size:clamp(39px,10vw,58px);letter-spacing:-.075em;line-height:1;margin:0 0 24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+label{font-size:14px;font-weight:700;display:block;margin-bottom:15px}
+select,input[type=range],progress{width:100%;display:block;margin-top:6px}
+select{font-size:16px;font-weight:400;text-overflow:ellipsis}
+.tabs{padding:4px;border:1px solid;border-radius:99px}
+.tabs button{flex:1;padding:5px;border:none;font-size:clamp(13px,4vw,16px)}
+p{font-size:15px;margin:12px 0 18px}
+#hint,#count,#feedback,article{text-align:center}
+#hint{font-size:14px;font-weight:600}
+.filter-head{border-top:1px solid;margin-bottom:4px}
+#reset{border:none;text-decoration:underline;font-size:13px}
+#basic label:last-child{grid-column:1/-1}
+.primary{width:100%;padding:17px;font-size:18px;margin-top:6px}
+#start::after{content:" ↗";margin-left:6px}
+article{background:black;color:white;border-radius:28px;padding:28px 18px;min-height:320px;margin:16px 0 22px}
+article p{font-size:18px}
+#wave{height:90px;justify-content:center;gap:4px}
+#wave span{width:4px;background:white;border-radius:6px}
+h2{font-size:clamp(22px,6vw,32px);line-height:1.16;letter-spacing:-.04em;margin:10px 0;overflow-wrap:anywhere}
+#position,output{text-align:right;float:right}
+nav{justify-content:center;gap:22px;margin:26px 0}
+nav button{width:52px;height:52px}
+#toggle{width:84px;height:84px;font-size:24px}
+input[type=range]{margin:20px 0 30px}
+#notice{border:2px solid;padding:12px}#notice:empty{display:none}
